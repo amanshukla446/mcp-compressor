@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "mcp-compressor"
+version = "0.1.0"
+description = "MCP server that compresses large tool outputs to reduce LLM token usage"
+requires-python = ">=3.9"
+dependencies = ["mcp>=1.0.0"]
+
+[project.scripts]
+mcp-compressor = "mcp_compressor.server:main"
+
+[project.urls]
+Homepage = "https://github.com/amanshukla446/mcp-compressor"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_compressor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
